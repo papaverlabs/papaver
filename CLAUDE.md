@@ -25,7 +25,9 @@ docs/              dokumentacja; mapa w docs/README.md
 
 ## Serwisy
 
-- Python, pakiet `app/`, testy w `tests/`, README z instrukcją uruchomienia.
+- Python 3.12+, pakiet `app/`, testy w `tests/`, README z instrukcją uruchomienia.
+- FastAPI na uvicornie (async, jeden worker na kontener), Pydantic, httpx; do modeli oficjalne SDK (Anthropic, Google Gen AI, OpenAI). Wszystkie wywołania I/O asynchroniczne.
+- Bez bibliotek na licencji AGPL (repo jest na Apache 2.0).
 - Konteneryzowane; konfiguracja wyłącznie przez zmienne środowiskowe.
 - Wdrażane jako usługi Knative na Kubernetesie ([architektura](docs/architecture/architektura.md)); bezstanowe, stan w S3 i PostgreSQL.
 
@@ -33,7 +35,9 @@ docs/              dokumentacja; mapa w docs/README.md
 
 - Workflowy są w `.github/workflows/`, jeden na komponent, uruchamiane tylko przy zmianach w jego ścieżkach.
 - Nie dodajemy workflowów testowych, dopóki komponent nie ma realnej implementacji; testy uruchamiamy lokalnie. Minuty GitHub Actions są płatne.
+- Obrazy (amd64 i arm64) i Helm chart publikujemy w `ghcr.io/papaverlabs` tylko przy tagu wydania; lokalnie ładujemy obrazy do k3d przez `k3d image import` (ADR-014).
 
 ## Dokumentacja
 
 - `docs/README.md` jest mapą; status dokumentu wynika z folderu (`product/`, `architecture/` obowiązują, `archived/` nie).
+- Decyzje technologiczne zapisujemy w jednym pliku `docs/architecture/adr.md`: nowa decyzja na końcu, zmieniona dostaje status „zastąpiona przez ADR-NNN”, nic nie usuwamy.

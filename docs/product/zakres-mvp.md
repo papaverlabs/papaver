@@ -76,7 +76,7 @@ Labeler wykonuje cały zestaw flag z katalogu zamkniętego. Flagi, które potrze
 
 ### Uruchomienie
 
-- Lokalnie przez Docker Compose, te same obrazy co docelowo; PostgreSQL i S3 (MinIO) jako zamienniki dostarczanych przez klienta. Knative i k3d wchodzą w etapie 2.
+- Lokalnie na k3d z Knative, te same obrazy co docelowo; PostgreSQL i S3 (MinIO) jako zamienniki dostarczanych przez klienta.
 - Testy na danych syntetycznych mogą korzystać z modelu w chmurze. Jeden pełny przebieg na modelu open-weight dostępnym przez API zgodne z OpenAI (np. gpt-oss-120b) pokazuje, że działa bez chmury.
 
 ## Poza zakresem MVP
@@ -90,7 +90,7 @@ Labeler wykonuje cały zestaw flag z katalogu zamkniętego. Flagi, które potrze
 | Dwa tryby widoku, role, SSO, rejestr decyzji w interfejsie | etap 2 |
 | Rejestry producentów (S/N) | etap 5 |
 | Moduł zakupowy | etap 5 |
-| Helm, Knative, kolejka zdarzeń, object lock | etap 2 |
+| Helm chart, kolejka zdarzeń, object lock | etap 2 |
 | Etykiety kosztów i model kosztów firmy | etap 6 |
 | Śledztwo | nigdy w narzędziu |
 | Fine-tuning modeli | nie planujemy |

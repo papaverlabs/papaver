@@ -1,6 +1,6 @@
 # Papaver — architektura
 
-Powiązane: [Specyfikacja](../product/specyfikacja.md) (sekcje 3, 7, 10, 17) · [Plan labelera](plan-labeler.md) · [Format katalogu](format-katalogu.md)
+Powiązane: [Specyfikacja](../product/specyfikacja.md) (sekcje 3, 7, 10, 17) · [Decyzje (ADR)](adr.md) · [Plan labelera](plan-labeler.md) · [Format katalogu](format-katalogu.md)
 
 Dokument opisuje, z jakich komponentów składa się system i jak go wdrażamy. Założenia:
 
@@ -10,7 +10,7 @@ Dokument opisuje, z jakich komponentów składa się system i jak go wdrażamy. 
 - **Każdy komponent danych jest właścicielem swoich danych.** Inne komponenty czytają je przez jego API, nigdy bezpośrednio z bazy.
 - **Serwisy przetwarzające są bezstanowe.** `labeler`, `ai-engine` i `context` nie mają własnego stanu sprawy; wynik ich pracy idzie zdarzeniem do właściciela danych. `context` trzyma jedynie log audytu wywołań.
 
-Wariant GCP opisuje specyfikacja, sekcja 17.
+Wariant GCP opisuje specyfikacja, sekcja 17. Najważniejsze decyzje technologiczne z uzasadnieniem są w [rejestrze decyzji (ADR)](adr.md).
 
 ## Przegląd
 
@@ -217,11 +217,11 @@ Treść korespondencji nie trafia do żadnego magazynu. Dane `comm-graph` są w 
 - **Helm chart** instaluje komplet jednym poleceniem („wstaw mi to na klaster”): serwisy Knative, triggery, zadania cykliczne, Keycloak, RabbitMQ, konfigurację. Obrazy są publiczne i nie zawierają katalogu flag.
 - **Katalog flag** jest montowany przy wdrożeniu do `labeler` jako Kubernetes Secret; klient dostaje go w jednym pliku z wersją i hashem.
 - **Modele** są dostępne pod adresem URL: w chmurze (Anthropic, Gemini) albo u klienta jako endpoint zgodny z OpenAI. `ai-engine` dostaje adres i klucz w konfiguracji.
-- **Klastry bez internetu.** Obrazy muszą dać się wgrać do wewnętrznego rejestru.
+- **Obrazy i chart** są w `ghcr.io/papaverlabs`, chart wskazuje obrazy po digeście. Dla klastrów bez internetu wdrożenie obejmuje paczkę offline (obrazy i chart) do wgrania w rejestr klienta ([ADR-014](adr.md#adr-014-obrazy-i-chart-w-github-container-registry)).
 - **Osobna instancja per klient,** w osobnym namespace albo klastrze. Nie budujemy multitenanta.
 - **Konfiguracja** wyłącznie przez zmienne środowiskowe z ConfigMap i Secret.
 - **Obserwowalność:** OpenTelemetry, metryki Prometheus, logi; dla wywołań modelu log w `ai-engine`.
-- **Lokalnie:** w etapie 1 (MVP) te same obrazy uruchamiamy przez Docker Compose, bez Knative; od etapu 2 testujemy na lokalnym k3d z Knative, z PostgreSQL i MinIO jako zamiennikami dostarczanych usług.
+- **Lokalnie** działamy na k3d z Knative, z PostgreSQL i MinIO jako zamiennikami dostarczanych usług; te same obrazy co u klienta.
 
 ## Mapowanie na repo
 

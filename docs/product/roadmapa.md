@@ -48,7 +48,7 @@ Szczegóły, kryteria akceptacji i to, co jest poza zakresem: [Zakres MVP](zakre
 | 1.7 Analiza wsteczna | przebieg wsadowy po historii, etap „po zakupie” | zestawienie analizy wstecznej |
 | 1.8 Scoring i raport | ryzyko R, kategorie A–D, informacja dla compliance, raport HTML | raport przykładowy |
 
-Na tym etapie wszystko działa lokalnie przez Docker Compose.
+Na tym etapie wszystko działa lokalnie na k3d z Knative.
 
 ## Etap 2 — platforma
 
@@ -56,7 +56,7 @@ Na tym etapie wszystko działa lokalnie przez Docker Compose.
 - Keycloak z LDAP lub Active Directory; role ze specyfikacji.
 - `ui`: przeglądanie spraw i wyników, wgrywanie plików, dwa tryby widoku (autor i compliance).
 - Zdarzenia przez RabbitMQ i Knative Eventing, dead letter, ponowienie analizy.
-- Wdrożenie: usługi Knative, Helm chart dla całości, PostgreSQL i S3 dostarczane z zewnątrz; klaster testowy to lokalny k3d z Knative.
+- Wdrożenie: Helm chart dla całości, PostgreSQL i S3 dostarczane z zewnątrz.
 - `ai-engine`: kolejne silniki i routing per rola, bezpiecznik `allow_external`.
 - Rejestr decyzji i kalibracja pewności na jego danych.
 

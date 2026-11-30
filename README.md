@@ -16,6 +16,7 @@ Mapa i zasady statusu dokumentów: [`docs/README.md`](docs/README.md).
 | [Zakres MVP](docs/product/zakres-mvp.md) | hipotezy, zakres i kryteria akceptacji pierwszej fazy |
 | [Roadmapa](docs/product/roadmapa.md) | fazy, kamienie milowe, bramki |
 | [Architektura](docs/architecture/architektura.md) | komponenty, przepływ sprawy, wdrożenie na Kubernetesie z Knative |
+| [Decyzje (ADR)](docs/architecture/adr.md) | najważniejsze decyzje technologiczne |
 | [Format katalogu flag](docs/architecture/format-katalogu.md) | definicja flagi, indeks, zestawy branżowe, jak pisać instrukcje |
 | [Plan labelera](docs/architecture/plan-labeler.md) | wejście wywołania modelu, funkcje kontekstu, wynik, kolejność prac |
 

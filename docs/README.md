@@ -23,6 +23,7 @@ Przeniesienie pliku do `archived/` oznacza, że przestał obowiązywać. Tego sa
 | Dokument | O czym |
 | --- | --- |
 | [Architektura](architecture/architektura.md) | komponenty, przepływ sprawy, wdrożenie na Kubernetesie z Knative |
+| [Decyzje (ADR)](architecture/adr.md) | najważniejsze decyzje technologiczne z kontekstem i konsekwencjami, w jednym pliku |
 | [Format katalogu flag](architecture/format-katalogu.md) | definicja flagi, indeks, zestawy, jak pisać instrukcje |
 | [Plan labelera](architecture/plan-labeler.md) | wejście wywołania modelu, funkcje kontekstu, wynik, kolejność prac |
 
